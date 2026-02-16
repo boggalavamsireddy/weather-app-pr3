@@ -1,0 +1,196 @@
+/* ========================================================= */
+/* GLOBAL RESET */
+/* ========================================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================================= */
+/* ROOT VARIABLES */
+/* ========================================================= */
+
+:root {
+  --bg1: #0f2027;
+  --bg2: #203a43;
+  --bg3: #2c5364;
+
+  --neon-blue: #00eaff;
+  --neon-orange: #ff9f00;
+  --neon-yellow: #ffdd00;
+
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+
+  --text-main: white;
+}
+
+/* ========================================================= */
+/* BODY */
+/* ========================================================= */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), #111);
+  background-size: 400% 400%;
+  animation: bgMove 18s ease infinite;
+  color: var(--text-main);
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ========================================================= */
+/* CONTAINER */
+/* ========================================================= */
+
+.container {
+  position: relative;
+  width: 92%;
+  max-width: 440px;
+
+  padding: 35px;
+  border-radius: 24px;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 1px rgba(255, 255, 255, 0.3);
+
+  text-align: center;
+  overflow: hidden;
+
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Floating effect */
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ========================================================= */
+/* GLOW BORDER */
+/* ========================================================= */
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+
+  background: linear-gradient(120deg, transparent, var(--neon-orange), transparent);
+  opacity: 0.35;
+  filter: blur(20px);
+
+  animation: spinGlow 8s linear infinite;
+
+  pointer-events: none;   /* ⭐ CRITICAL FIX */
+}
+
+@keyframes spinGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================================= */
+/* TITLE */
+/* ========================================================= */
+
+.container h1 {
+  font-size: 28px;
+  margin-bottom: 22px;
+
+  background: linear-gradient(90deg, var(--neon-yellow), var(--neon-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================================= */
+/* INPUT */
+/* ========================================================= */
+
+input {
+  position: relative;
+  z-index: 2;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+
+  font-size: 15px;
+  margin-bottom: 14px;
+
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+
+  transition: box-shadow 0.25s ease;
+  cursor: text;
+}
+
+input[type="text"]:focus {
+  box-shadow:
+    0 0 0 2px rgba(255, 221, 0, 0.35),
+    0 0 18px rgba(255, 221, 0, 0.65);
+}
+
+/* ========================================================= */
+/* BUTTON */
+/* ========================================================= */
+
+input[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, var(--neon-orange), var(--neon-yellow));
+  color: black;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 159, 0, 0.5);
+}
+
+/* ========================================================= */
+/* TEXT */
+/* ========================================================= */
+
+.container h2 {
+  margin-top: 10px;
+  font-size: 17px;
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.container h2:hover {
+  color: var(--neon-blue);
+  text-shadow: 0 0 12px rgba(0, 234, 255, 0.6);
+}
